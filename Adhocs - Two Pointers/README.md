@@ -75,7 +75,9 @@ Topic1_Adhoc_TwoPointers/
 ---
 
 ## ✍️ Author
-<b>
-   <i>@MAIY 07!!!</i>
-</b>
+<p>
+   <b>
+      <i>@MAIY 07!!!</i>
+   </b>
+</p>
 *Competitive Programming Study Series – 2025*
