@@ -22,41 +22,46 @@ using ll = long long;
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
 void solve() {
-  int n, m, q;
-  cin >> n >> m >> q;
+  int n, k;
+  cin >> n >> k;
 
-  int cnt = 1;
-  vector <vector <int>> a(n + 5, vector <int> (m + 5, 0));
-  for (int i = 1; i <= q; ++i) {
-    int x1, y1, x2, y2;
-    cin >> x1 >> y1 >> x2 >> y2;
-    a[x1][y1] += cnt;
-    a[x1][y2 + 1] -= cnt;
-    a[x2 + 1][y1] -= cnt;
-    a[x2 + 1][y2 + 1] += cnt++;
+  vector <int> a(n);
+  for (int i = 0; i < n; ++i) {
+    cin >> a[i];
   }
 
-  for (int i = 1; i <= n; ++i) {
-    for (int j = 1; j <= m; ++j) {
-      a[i][j] += a[i - 1][j];
+  vector <int> status(n);
+  for (int i = 0; i < n; ++i) {
+    cin >> status[i];
+  }
+
+  long long cur_ans = 0;
+  for (int i = 0; i < k; ++i) {
+    cur_ans += (status[i] == 0 ? a[i] : 0); 
+  }
+  int l = 0, r = k - 1;
+  long long ans = cur_ans;
+
+  for (int i = k; i < n; ++i) {
+    cur_ans += (status[i] == 0 ? a[i] : 0);
+    cur_ans -= (status[i - k] == 0 ? a[i - k] : 0);
+    if (cur_ans > ans) {
+      ans = cur_ans;
+      l = i - k + 1;
+      r = i;
     }
   }
 
-  for (int i = 1; i <= n; ++i) {
-    for (int j = 1; j <= m; ++j) {
-      a[i][j] += a[i][j - 1];
-    }
+  for (int i = l; i <= r; ++i) {
+    status[i] = 1;
   }
 
-  int ans = 0;
-  for (int i = 1; i <= n; ++i) {
-    for (int j = 1; j <= m; ++j) {
-      if (a[i][j] == 0) ++ans;
-    }
+  ans = 0;
+  for (int i = 0; i < n; ++i) {
+    if (status[i]) ans += a[i];
   }
   cout << ans << "\n";
 }
-
 
 signed main() {
   cin.tie(0) -> sync_with_stdio(0);        
@@ -66,7 +71,7 @@ signed main() {
   #endif
 
   int t = 1;
-  cin >> t;
+  // cin >> t;
   while (t--) {
     solve();
   }

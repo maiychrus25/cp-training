@@ -25,41 +25,59 @@ void solve() {
   int n, l, r;
   cin >> n >> l >> r;
 
-  vector <int> a(n);
-  vector <int> l_cnt(n + 1, 0);
-  vector <int> r_cnt(n + 1, 0);
+  vector <int> l_cnt(n + 5, 0);
+  vector <int> r_cnt(n + 5, 0);
 
   for (int i = 0; i < n; ++i) {
-    cin >> a[i];
+    int x;
+    cin >> x;
     if (i < l) {
-      l_cnt[a[i]]++;
+      l_cnt[x]++;
     } else {
-      r_cnt[a[i]]++;
+      r_cnt[x]++;
     }
   }
 
+  // ghep cac cap cung mau o hai ben
   for (int i = 1; i <= n; ++i) {
-    int mn = min(l_cnt[i], r_cnt[i]);
-    l_cnt[i] -= mn;
-    r_cnt[i] -= mn;
-    l -= mn;
-    r -= mn;
+    int pairs = min(l_cnt[i], r_cnt[i]);
+    l_cnt[i] -= pairs;
+    r_cnt[i] -= pairs;
+    l -= pairs;
+    r -= pairs;
   }
 
+  // luon cho ben left co so luong lon hon de de xu ly
   if (l < r) {
     swap(l, r);
     swap(l_cnt, r_cnt);
   }
 
   int ans = 0;
+
+  // thuc hien chuyen doi cac mau giong nhau o mot ben
+  // sang ben con lai de tinh vao cap nhu nay se toi uu
   for (int i = 1; i <= n; ++i) {
-    int extra = l - r;
+    // can pairs la so cap ma can chuyen sang ben phai
+    // de co so luong trai phai bang nhau khi do chi phi
+    // la so cap can chuyen sang.
+    int can_pairs = l - r;
+
+    // can do la so ma duoc tach lam cap ben trai va ben phai
+    // khi chuyen sang thi se mat chi phi la so cap doi
     int can_do = l_cnt[i] / 2;
-    int work = min(can_do * 2, extra);
+    int work = min(can_do * 2, can_pairs);
+    
+    // sau do thuc hien giam di
+    // 1 luong da dich chuyen cho ca l_cnt va l
+    
+    l -= work; // so cap da xu ly xong
     ans += work / 2;
-    l -= work;
+    l_cnt[i] -= work / 2;
   }
 
+  // thuc hien tinh so cap dang khac mau de doi mau (l + r) / 2
+  // va so luong cap chenh lech cua l va r (l - r) / 2
   ans += (l - r) / 2 + (l + r) / 2;
   cout << ans << "\n";
 }

@@ -21,61 +21,35 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
-string ans = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
 void solve() {
-  string s;
-  cin >> s;
+  int n;
+  long long m;
+  cin >> n >> m;
 
-  int ps = 0;
-  set <char> se;
+  vector <int> a(n);
+  for (int i = 0; i < n; ++i) { 
+    cin >> a[i];
+  }
+  sort (a.begin(), a.end());
 
+  long long ans = 0, cur_ans = 0;
+  
   int l = 0, r = 0;
-  map <char, int> mp;
-
-  int n = (int) s.size();
-
   while (r < n) {
-    mp[s[r]]++;
-    while (mp[s[r]] > 1 && s[r] != '?') {
-      mp[s[l++]]--;
+    if (a[r] - a[l] <= 1) {
+      cur_ans += a[r++];
+    } else {
+      while (a[r] - a[l] > 1) {
+        cur_ans -= a[l++];
+      }      
     }
-
-    if (r - l + 1 == 26) {
-      int ll = l;
-      set <char> ms;
-      while (ll <= r) {
-        if (s[ll] == '?') { 
-          while (mp[ans[ps]] == 1) {
-            ++ps;
-          }
-          if (ps == 26) {
-            ps = 0;
-            break;
-          }
-          mp[s[ll]]--;
-          s[ll] = ans[ps];
-          mp[s[ll]]++;
-          ++ps;
-        }
-        ms.insert(s[ll]);
-        ++ll;
-      }
-
-      if (ms.size() == 26) {
-        for (int i = 0; i < n; ++i) {
-          if (s[i] == '?') {
-            s[i] = 'A';
-          }
-        }
-        cout << s << "\n";
-        return;
-      }
+    while (cur_ans > m) {
+      cur_ans -= a[l++];
     }
-    ++r;
+    ans = max(ans, cur_ans);
   }
 
-  cout << -1 << "\n";
+  cout << ans << "\n";
 }
 
 signed main() {
@@ -86,7 +60,7 @@ signed main() {
   #endif
 
   int t = 1;
-  // cin >> t;
+  cin >> t;
   while (t--) {
       solve();
   }
