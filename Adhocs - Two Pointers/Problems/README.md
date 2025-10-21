@@ -80,4 +80,4 @@ Topic1_Adhoc_TwoPointers/
       <i>@MAIY 07!!!</i>
    </b>
 </p>
-*Competitive Programming Study Series – 2025*
+<p><i>Competitive Programming Study Series – 2025*</i></p>
