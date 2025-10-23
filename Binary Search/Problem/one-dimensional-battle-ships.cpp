@@ -89,3 +89,91 @@ signed main() {
 
   return 0;
 }
+
+// Solution 2
+/**
+ *    author:  @LTNA24 x @MAIY07
+ *    created: 2025.10.21 19:16:09
+**/
+#include <bits/stdc++.h>
+//@MAIY 07!!
+#pragma optimization_level 3
+#pragma GCC optimize("Ofast,no-stack-protector,unroll-loops,fast-math,O3")
+#pragma GCC target("sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx")
+#pragma GCC optimize("Ofast")
+#pragma GCC target("avx,avx2,fma")
+#pragma GCC optimization ("unroll-loops")
+
+using namespace std;
+using ll = long long;
+
+#ifdef MAIY
+#include "debug.h"
+#else
+#define debug(...) 166
+#endif 
+
+#define ALL(x) (x).begin(), (x).end()
+#define REP(i, n) for (int i = 0; i < (n); ++i)
+#define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
+#define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
+
+void solve() {
+  int n, k, a, m;
+  cin >> n >> k >> a >> m;
+
+  vector <int> shots(m);
+  for (int i = 0; i < m; ++i) {
+    cin >> shots[i];
+  }
+
+  auto can_do = [&] (const int &x) -> bool {
+    vector <bool> shot_positions(n + 1, false);
+    for (int i = 0; i < x; ++i) {
+      shot_positions[shots[i]] = true;
+    }
+
+    int num_ships = 0, empty_cells = 0;
+    for (int i = 1; i <= n; ++i) {
+      if (!shot_positions[i]) {
+        ++empty_cells;
+      } else {
+        empty_cells = 0;
+      }
+
+      if (empty_cells == a) {
+        ++num_ships;
+        ++i;
+        empty_cells = 0;
+      }
+    }
+    return num_ships < k;
+  };
+
+  int l = 1, r = m, ans = -1;
+  while (l <= r) {
+    int mid = (l + r) >> 1;
+    if (can_do(mid)) {
+      ans = mid;
+      r = mid - 1;
+    } else l = mid + 1;
+  }
+
+  cout << ans << "\n";
+}
+
+signed main() {
+  cin.tie(0) -> sync_with_stdio(0);        
+
+  #ifdef MAIY 
+  freopen("in1", "r", stdin); 
+  #endif
+
+  int t = 1;
+  // cin >> t;
+  while (t--) {
+    solve();
+  }
+
+  return 0;
+}
