@@ -22,6 +22,12 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Gọi plus là số vị trí chia hết cho x
+// Gọi minus là số vị trí chia hết cho y
+// Gọi n / lcm(x, y) là số vị trí chia hết cho cả x và y
+// Để tối ưu được kết quả thì cần ghép những giá trị lớn cho n / x -> n, n - 1, n - 2,..., n - plus + 1.
+// Để tối ưu được kết quả thì cần ghép những giá trị nhỏ cho n / y -> 1, 2, 3, ...,minus
+
 ll range_sum(ll l, ll r) {
     if (l > r) return 0;
     return (r + l) * (r - l + 1) / 2;

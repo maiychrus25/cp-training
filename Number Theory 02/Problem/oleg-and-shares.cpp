@@ -24,7 +24,7 @@ using ll = long long;
 
 // Để mọi giá trở nên bằng nhau, mọi số giảm xuống
 // cùng một mức giá cuối cùng.
-// Giá cuối cùng phải có dạng: target = (ai - min_val) * k;
+// Giá cuối cùng phải có dạng: target = min_val
 // điểu này chỉ xảy ra nếu hiệu (ai - min_val) % k = 0
 
 void solve() {

@@ -40,11 +40,11 @@ void solve(int n) {
 
   long long ans = 1;
   for (auto &[u, v] : freq) {
-    ans = ans * (2 * v + 1);
+    ans = ans * (v + 1);
   }
 
   if (N == 0) return;
-  cout << N << " " << ans / 2 + 1 << "\n";
+  cout << N << " " << ans / 2 << "\n";
 }
 
 signed main() {
