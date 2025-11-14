@@ -1,11 +1,12 @@
+/**
+ *    author:  @LTNA24 x @MAIY07
+ *    created: 2025.11.09 20:15:32
+**/
 #include <bits/stdc++.h>
 //@MAIY 07!!
 #pragma optimization_level 3
 #pragma GCC optimize("Ofast,no-stack-protector,unroll-loops,fast-math,O3")
 #pragma GCC target("sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx")
-#pragma GCC optimize("Ofast")
-#pragma GCC target("avx,avx2,fma")
-#pragma GCC optimization ("unroll-loops")
 
 using namespace std;
 using ll = long long;
@@ -21,36 +22,27 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
-void solve() {
+void solve(int test_case) {
   int n, m, q;
   cin >> n >> m >> q;
 
-  int cnt = 1;
-  vector <vector <int>> a(n + 5, vector <int> (m + 5, 0));
+  vector <vector <int>> a(n + 5, vector <int> (m + 5));
   for (int i = 1; i <= q; ++i) {
     int x1, y1, x2, y2;
     cin >> x1 >> y1 >> x2 >> y2;
-    a[x1][y1] += cnt;
-    a[x1][y2 + 1] -= cnt;
-    a[x2 + 1][y1] -= cnt;
-    a[x2 + 1][y2 + 1] += cnt++;
+
+    if (x1 > x2) swap(x1, x2);
+    if (y1 > y2) swap(y1, y2);
+
+    a[x1][y1] += 1;
+    a[x1][y2 + 1] -= 1;
+    a[x2 + 1][y1] -= 1;
+    a[x2 + 1][y2 + 1] += 1;
   }
 
-  for (int i = 0; i <= n; ++i) {
+  for (int i = 1; i <= n; ++i) {
     for (int j = 1; j <= m; ++j) {
-      a[i][j] += a[i][j - 1];
-    }
-  }
-
-  for (int i = 1; i <= n; ++i) {
-    for (int j = 0; j <= m; ++j) {
-      a[i][j] += a[i - 1][j];
-    }
-  }
-
-  for (int i = 1; i <= n; ++i) {
-    for (int j = 1; j <= m; ++i) {
-      a[i][j] = a[i - 1][j] + a[i][j - 1] - a[i - 1][j - 1] + a[i][j];
+      a[i][j] = a[i - 1][j] + a[i][j - 1] + a[i][j] - a[i - 1][j - 1];
     }
   }
 
@@ -63,19 +55,20 @@ void solve() {
   cout << ans << "\n";
 }
 
-
 signed main() {
-  cin.tie(0) -> sync_with_stdio(0);        
-
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+  
   #ifdef MAIY 
-  freopen("in1", "r", stdin); 
+    freopen("in1", "r", stdin); 
   #endif
-
+  
   int t = 1;
   cin >> t;
-  while (t--) {
-    solve();
+  
+  for (int test_case = 1; test_case <= t; ++test_case) {
+    solve(test_case);
   }
-
+  
   return 0;
 }
