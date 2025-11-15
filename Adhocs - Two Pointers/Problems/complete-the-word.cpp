@@ -118,10 +118,16 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
-string ans = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+// Yêu cầu: cho một dãy kí tự A - Z và ?
+// tại một kí tự là ? có thể thay thế bằng bất kì kí tự
+// nào hãy thử tìm xem có thể thay thế một đoạn thành 
+// 26 kí tự riêng biệt hay không
 
-#include <bits/stdc++.h>
-using namespace std;
+// Hướng giải: vậy thì bài toán sẽ liên quan đến
+// kĩ thuật sliding window với k = 26, sau đó sẽ thử thay
+// thế xem liệu có thể đặt các kí tự vào sao cho được 26 kí tự ko.
+
+string ans = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 void solve() {
   string s;

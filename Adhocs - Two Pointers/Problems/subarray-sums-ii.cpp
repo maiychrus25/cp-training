@@ -21,6 +21,8 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: đếm số lượng mảng con có tổng bằng k.
+
 void solve() {
   int n, k;
   cin >> n >> k;

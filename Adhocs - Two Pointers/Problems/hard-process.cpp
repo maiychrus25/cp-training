@@ -21,6 +21,12 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: cho một dãy n số chỉ bao gồm 0, 1 và số m
+// có thể thực hiện thay đổi m số 0 thành 1 hãy tính độ
+// dài dãy con dài nhất có thể chỉ chứa số 1.
+
+// Hướng giải: áp dụng kĩ thuật hai con trỏ.
+
 void solve() {
   int n, k;
   cin >> n >> k;

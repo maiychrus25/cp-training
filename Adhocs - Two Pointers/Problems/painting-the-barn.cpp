@@ -21,6 +21,14 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: cho n hình chữ nhật hãy thực hiện tô các vùng
+// trong hình chữ nhật con x1, y1, x2, y2 nhiều lần và
+// cho thêm một số m, nhiệm vụ là đếm số lượng ô mà được
+// tô m lần.
+
+// Hướng giải: thực hiện áp dụng mảng hiệu, và mảng cộng dồn trên mảng hai chiều
+// sau đó đếm số lượng ô bằng m.
+
 void solve() {
   int n, m;
   cin >> n >> m;

@@ -21,6 +21,15 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: cho n chuỗi s các kí tự, và cho x1, x2, y1, y2
+// là một hình chữ nhật con hay thử xem các kí tự trong hình
+// chữ nhật con có thể ghép thành bao nhiêu cụm ace.
+
+// Hướng giải: thực hiện mảng cộng dồn hai chiều
+// tách thành 3 mảng thực hiện cộng dần các kí tự là a, c, e
+// sau đó với mỗi truy vấn thực hiện tìm min của 3 kí tự a, c, e
+// trong hình chữ nhật đó.
+
 void solve() {
   int n, m;
   cin >> n >> m;

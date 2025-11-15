@@ -21,6 +21,13 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: bài toán cho một dãy các hình chữ nhật w x h
+// và cho n hình chữ nhật con bên trong các hình chữ nhật gốc
+// nhiệm vụ là tính toán số ô mà không thuộc và một hình chữ nhật nào.
+
+// Hướng giải: để giải bài toán này cần áp dụng mảng cộng dồn và mảng
+// hiệu trên mảng hai chiều.
+
 void solve() {
   int n, m, q;
   cin >> n >> m >> q;

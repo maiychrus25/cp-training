@@ -21,6 +21,16 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: cho n thao tác chứa li, ri, di thực hiện
+// tăng các giá trị trong đoạn li -> ri lên di đơn vị
+// và cho thêm q truy vấn chứa li, ri thưc hiện các
+// thao tác trong đoạn li, ri.
+
+// Hướng giải: bài toán áp dụng kĩ thuật mảng hiệu và mảng
+// cộng dồn để thực hiện thì cần phải thực hiện xem mỗi thao 
+// tác được thực hiện bao nhiêu lần sau đó thực hiện tính toán
+// và cộng dồn.
+
 void solve() {
   int n, m, q;
   cin >> n >> m >> q;

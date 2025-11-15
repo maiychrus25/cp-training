@@ -21,6 +21,14 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: Tính tổng tối đa có thể đạt được bằng cách
+// cộng các giá trị tại chỉ số có s = 'L' đến s = 'R'
+// Lưu ý với mỗi chỉ số L và R không được sử dụng nhiều lần
+
+// Hướng giải: áp dụng kĩ thuật mảng cộng dồn, và nhận thấy
+// rằng là đối với mỗi chỉ số 'L', 'R' được sử dụng một lần
+// để tối ưu ta cộng các chỉ số 'L', 'R' từ trong ra ngoài.
+
 void solve() {
     int n;
     cin >> n;

@@ -21,6 +21,12 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: tìm độ dài tối đa của dãy con mà có MEX là lớn nhất.
+// MEX của một dãy là số mà nhỏ nhất mà không hiện trong dãy con.
+
+// Hướng giải: áp dụng kĩ thuật hai con trỏ và áp dụng thêm
+// một set để lưu trữ các giá trị chưa xuất hiện.
+
 void solve() {
   int n;
   cin >> n;

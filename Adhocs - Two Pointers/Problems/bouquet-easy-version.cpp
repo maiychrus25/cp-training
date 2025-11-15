@@ -21,6 +21,13 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: Tính tổng tối đa số lượng bông hoa mà có thể lấy sao cho
+// sự chênh lệch giữa hai bông hoa bất kì không được > 1
+
+// Hướng giải: Để giải quyết bài toán này cần sắp xếp các bông hoa sao
+// cho độ chênh lệch các bông hoa dễ giải quyết, sau đó thực hiện kĩ
+// thuật hai con trỏ.
+
 void solve() {
   int n;
   long long m;

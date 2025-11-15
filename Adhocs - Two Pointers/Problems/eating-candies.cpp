@@ -21,6 +21,12 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: số kẹo mà A ăn từ bên trái sang và B
+// ăn từ bên phải sang mà sao cho tổng giá trị của
+// nó bằng nhau.
+
+// Hướng giải: bài toán liên quan đến kĩ thuật hai con trỏ.
+
 void solve() {
     int n;
     cin >> n;

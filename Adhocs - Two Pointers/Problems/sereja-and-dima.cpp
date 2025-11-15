@@ -21,6 +21,16 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: ở mỗi lượt di chuyển người chơi có thể chọn số
+// ở ngoài cùng bên phải hoặc ngoài cùng bên trái
+// kết quả người chơi có số điểm lớn nhất là người thắng
+// và được biết là cả hai đều chơi tối ưu.
+
+// Hướng giải: Người chơi thứ nhất là A, người chơi còn lại là B
+// Ở mỗi lượt chơi cần duy trì chỉ số của hai giá trị là ngoài cùng
+// bên phải và ngoài cùng bên trái.
+// Lần lượt so sánh hai giá trị và quyết định lấy giá trị nào.
+
 void solve() {
     int n;
     cin >> n;

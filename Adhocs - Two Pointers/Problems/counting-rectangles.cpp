@@ -21,6 +21,11 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: thực hiện tính tổng diện tích hình chữ nhật nằm
+// trong hình chữ nhật có kích thước hs ws, hb, wb.
+
+// Hướng giải: áp dụng kĩ thuật mảng cộng dồn trên mảng hai chiều.
+
 void solve() {
   int n, q;
   cin >> n >> q;

@@ -21,6 +21,8 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Bài toán liên quan đến mảng cộng dồn hai chiều
+
 void solve() {
     int n, q;
     cin >> n >> q;

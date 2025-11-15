@@ -21,6 +21,12 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: tìm dãy con các số sao cho mỗi số chỉ xuất 
+// hiện một lần, yêu cầu tìm độ dài dãy dài nhất.
+
+// Hướng giải: để giải bài toán này áp dụng kĩ thuật 
+// hai con trỏ + đếm tần suất.
+
 void solve() {
   int n;
   cin >> n;

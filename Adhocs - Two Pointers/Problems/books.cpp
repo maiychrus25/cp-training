@@ -21,6 +21,11 @@ using ll = long long;
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
 
+// Yêu cầu: tìm độ dài lớn nhất của các số liên tiếp
+// sao cho tổng của chúng không vượt quá k.
+
+// Hướng giải: áp dụng kĩ thuật hai con trỏ.
+
 void solve() {
   int n, m;
   cin >> n >> m;
