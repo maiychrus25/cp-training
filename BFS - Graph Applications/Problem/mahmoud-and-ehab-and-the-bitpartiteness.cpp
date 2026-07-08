@@ -1,36 +1,63 @@
 /**
  *    author:  @LTNA24 x @MAIY07
- *    created: 2025.11.09 20:15:32
+ *    created: 2025.11.24 20:00:31
 **/
 #include <bits/stdc++.h>
 //@MAIY 07!!
 #pragma optimization_level 3
 #pragma GCC optimize("Ofast,no-stack-protector,unroll-loops,fast-math,O3")
 #pragma GCC target("sse,sse2,sse3,ssse3,sse4,popcnt,abm,mmx,avx")
-
+ 
 using namespace std;
 using ll = long long;
-
+ 
 #ifdef MAIY
 #include "debug.h"
 #else
 #define debug(...) 166
-#endif 
-
+#endif
+ 
 #define ALL(x) (x).begin(), (x).end()
 #define REP(i, n) for (int i = 0; i < (n); ++i)
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i) 
+ 
+#define __deg(n, p) for (int i = (p); i <= (n); i *= p)
+#define __is_perfect(n) for (int p = 1; p <= 33; ++p) if (__is_prime(p)) pow(2, p) - 1
+#define __backet_count(n) n /= 2; cout << fac(2 * n) * inv(n + 1) & inv(n) << "\n";
+#define __divide_candy(n) cout << ((i - 1) * (f[i - 1] + f[i - 2])) << "\n";
+#define __dtru_cke() put(low[v] >= disc[u])
 
-const int N = 2e3 + 5;
+const int N = 1e5 + 5;
 vector <int> adj[N];
-int pa[N], sz[N];
+int color[N];
+bool found = false;
+
+// Để có thểm thêm được cạnh vào sao
+// cho vẫn đúng tính chất của đồ thị 2 phía
+// thì cần phải thêm cạnh giữa hai đỉnh thuộc
+// 2 tập hợp khác nhau -> DFS or BFS lấy ra số
+// đỉnh thuộc 2 tập -> nhân lại ra được số cạnh tối
+// đa có thể thêm được nhưng mà cần trừ đi số cạnh đầu
+// vào -> (set1 * set2) - (n - 1)
+
+void DFS(int u, int pa) {
+  if (found) return;
+  for (int v : adj[u]) {
+    if (!color[v]) {
+      color[v] = 3 - color[u];
+      DFS(v, u);
+    } else if (pa != v && color[u] == color[v]) {
+      found = true;
+      return;
+    }
+  }
+}
 
 void solve(int test_case) {
-  memset (pa, 0, sizeof pa);
-
   int n, m;
-  cin >> n >> m;
+  cin >> n;
+  m = n - 1;
 
   for (int i = 1; i <= m; ++i) {
     int u, v;
@@ -39,54 +66,37 @@ void solve(int test_case) {
     adj[v].push_back(u);
   }
 
-  function<bool(int)> DFS = [&] (const int &u) -> bool {
-    for (int v : adj[u]) {
-      if (!pa[v]) {
-        pa[v] = 3 - pa[u];
-        if (DFS(v)) return true;
-      } else if (pa[v] == pa[u]) {
-        return true;
-      }
-    }
-    return false;
-  };
-
   for (int i = 1; i <= n; ++i) {
-    if (!pa[i]) {
-      pa[i] = 1;
-      if (DFS(i)) {
-        for (int i = 1; i <= n; ++i) {
-          adj[i].clear();
-        }
-        cout << "Scenario #" << test_case << ":\n";
-        cout << "Suspicious bugs found!\n";
-        return;
-      }
+    if (!color[i]) {
+      color[i] = 1;
+      DFS(i, -1);
     }
   }
 
-  cout << "Scenario #" << test_case << ":\n";
-  cout << "No suspicious bugs found!\n";     
-
+  int cnt1 = 0, cnt2 = 0;
   for (int i = 1; i <= n; ++i) {
-    adj[i].clear();
+    if (color[i] == 1) ++cnt1;
+    else ++cnt2;
   }
+
+  cout << abs((1LL * cnt1 * cnt2) - (n - 1)) << "\n";
 }
 
 signed main() {
   ios::sync_with_stdio(false);
   cin.tie(nullptr);
-
+ 
   #ifdef MAIY 
-    freopen("in1", "r", stdin); 
+    freopen("feast.in", "r", stdin); 
+    freopen("feast.out", "w", stdout);
   #endif
-
-  int t = 1;
-  cin >> t;
+ 
+  int test = 1;
+  // cin >> test;
   
-  for (int test_case = 1; test_case <= t; ++test_case) {
+  for (int test_case = 1; test_case <= test; ++test_case) {
     solve(test_case);
   }
-
+ 
   return 0;
 }

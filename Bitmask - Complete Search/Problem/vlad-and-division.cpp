@@ -21,6 +21,12 @@ using ll = long long;
 #define REP(i, n) for (int i = 0; i < (n); ++i)
 #define FOR(i, a, b) for (int i = (a); i <= (b); ++i) 
 #define FOD(i, a, b) for (int i = (a); i >= (b); --i)
+
+// đối với mỗi số x ví dụ x có dạng là 101 thì
+// ta cần ghép cặp với số 010 để đảm bảo là
+// không có bit nào trùng nhau,
+// đối với mảng cnt sử dụng để xem là nhóm hiện tại
+// đã ghép đủ số chưa.
  
 void solve() {
   int n; cin >> n;
